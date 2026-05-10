@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arena 1v1 — build &amp; shoot</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="lobby" class="lobby">
+      <div class="lobby-card">
+        <div class="lobby-title">Arena 1v1 (browser)</div>
+        <p class="lobby-sub">
+          Original primitives only — not affiliated with any commercial arena game. Use Quick Match for auto-pairing or share a room code with a friend.
+        </p>
+        <div class="lobby-actions">
+          <button type="button" id="btnQuick" class="btn primary">Quick match (1v1)</button>
+          <button type="button" id="btnCreate" class="btn">Create room</button>
+        </div>
+        <div class="lobby-row">
+          <input id="roomCodeInput" class="input" maxlength="8" placeholder="Room code" autocomplete="off" />
+          <button type="button" id="btnJoin" class="btn">Join</button>
+        </div>
+        <button type="button" id="btnCancelQueue" class="btn ghost hidden">Leave queue</button>
+        <div id="lobbyStatus" class="lobby-status">Connect to server…</div>
+        <div id="hostCode" class="host-code hidden"></div>
+      </div>
+    </div>
+
+    <div id="hud" class="hud-hidden">
+      <div class="row">
+        <div class="brand">Low-poly arena 1v1</div>
+        <div id="status" class="pill">Connecting…</div>
+      </div>
+      <div class="row">
+        <div class="pill">MVP: <span class="k">1v1</span> rooms · quick match or room code · builds + hitscan</div>
+      </div>
+      <div class="row">
+        <div class="pill">
+          <span class="k">WASD</span> move · <span class="k">Space</span> jump · <span class="k">Shift</span> sprint ·
+          <span class="k">Ctrl</span> crouch
+        </div>
+        <div class="pill">
+          <span class="k">Click</span> shoot · <span class="k">1/2</span> pistol/AK · <span class="k">wheel</span> weapon ·
+          <span class="k">R</span> reset aim · <span class="k">Esc</span> pause · <span class="k">L</span> lighting
+        </div>
+      </div>
+      <div class="row">
+        <div class="pill">
+          Build: <span class="k">4</span> wall <span class="k">5</span> ramp <span class="k">6</span> floor ·
+          <span class="k">F</span> place · <span class="k">G</span> remove · <span class="k">Q/E</span> rotate
+        </div>
+        <div class="pill">Piece: <span id="buildMode">wall</span></div>
+      </div>
+      <div class="row">
+        <div id="buildStatus" class="pill build-mode-indicator">place ready</div>
+      </div>
+      <div class="row">
+        <div id="roomPill" class="pill">Room: —</div>
+        <div id="you" class="pill">You: —</div>
+        <div id="teams" class="pill">Teams: —</div>
+        <div id="score" class="pill">Score: —</div>
+      </div>
+      <div class="play-hud" id="playHud">
+        <div class="play-hud-left">
+          <div class="hp-row pill" aria-label="Health">
+            <div class="hp-bar"><div class="hp-fill" id="hpFill"></div></div>
+            <div class="hp-num" id="hpNum">100</div>
+          </div>
+          <div class="pill kills-pill" id="killsPill">Kills: <strong id="killsNum">0</strong></div>
+        </div>
+        <div class="play-hud-right">
+          <div class="pill weapon-pill" id="weaponName">Pistol</div>
+          <div class="pill ammo-pill" id="ammoReadout">Ready</div>
+        </div>
+      </div>
+      <div id="center">
+        <div id="crosshair"></div>
+      </div>
+      <div id="toast"></div>
+    </div>
+
+    <div id="pauseOverlay" class="pause-overlay hidden" aria-hidden="true">
+      <div class="pause-card">
+        <div id="pauseRoomCode" class="pause-room-code" aria-live="polite">Room: —</div>
+        <div class="pause-title">Paused</div>
+        <p class="pause-note">
+          Local pause only — the match keeps running; you stay in sync via snapshots until you resume.
+        </p>
+        <div class="pause-actions pause-actions-main">
+          <button type="button" id="btnResume" class="btn primary">Resume game</button>
+          <button type="button" id="btnLeaveGame" class="btn danger">Leave game</button>
+        </div>
+        <p class="pause-hint">Lighting: <span class="k">L</span> in-game, or use the controls below.</p>
+        <div class="pause-light-row">
+          <button type="button" id="btnLightPrev" class="btn">◀ Lighting</button>
+          <span id="pauseLightLabel" class="pill pause-light-label">Day</span>
+          <button type="button" id="btnLightNext" class="btn">Lighting ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="c"></canvas>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>
+
